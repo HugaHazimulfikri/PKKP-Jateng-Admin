@@ -1,0 +1,81 @@
+================================================================================
+ALUR KERJA (WORKFLOW) APLIKASI SELEKSI PKKP JAWA TENGAH
+Aplikasi Desktop Java Swing & MySQL
+================================================================================
+
+Berikut adalah penjelasan langkah-demi-langkah alur kerja aplikasi secara logis:
+
+--------------------------------------------------------------------------------
+TAHAP 1: LOGIN (AUTENTIKASI & OTORISASI ROLE)
+--------------------------------------------------------------------------------
+1. Pengguna membuka aplikasi dan memasukkan Username serta Password.
+2. Sistem mencocokkan data login dengan tabel "users" di database.
+3. Hak Akses ditentukan berdasarkan peran (Role):
+   - Admin: Memiliki akses 100% penuh terhadap seluruh menu, termasuk menu 
+     tambah/edit/hapus akun petugas ("Kelola User").
+   - Petugas: Hanya memiliki akses operasional harian (Kelola Wilayah, Peserta, 
+     Seleksi Administrasi, Penilaian, Laporan, Backup). Menu "Kelola User" 
+     otomatis dikunci/dinonaktifkan khusus untuk petugas.
+
+--------------------------------------------------------------------------------
+TAHAP 2: SETUP DATA WILAYAH & USER (MASTER DATA)
+--------------------------------------------------------------------------------
+1. Sebelum mendaftarkan peserta, data wilayah kerja wajib disiapkan terlebih dahulu.
+2. Petugas menginput data wilayah secara hierarkis (bertingkat):
+   - Input Kabupaten/Kota.
+   - Input Kecamatan (dihubungkan dengan Kabupaten pilihan).
+   - Input Kelurahan/Desa (dihubungkan dengan Kecamatan pilihan).
+3. Data wilayah ini nantinya digunakan sebagai lokasi domisili & penugasan peserta.
+
+--------------------------------------------------------------------------------
+TAHAP 3: PENDAFTARAN & INPUT BIODATA (MASTER PESERTA)
+--------------------------------------------------------------------------------
+1. Petugas menginput biodata peserta baru melalui Form Peserta.
+2. Data yang diinput meliputi: NIK (16 digit unik), Nama, Jenis Kelamin, Nomor 
+   Telepon, Alamat Lengkap, Wilayah (Kabupaten, Kecamatan, Kelurahan), serta 
+   Pendidikan Terakhir.
+3. Saat pertama kali disimpan ke database, status seleksi peserta otomatis diset 
+   secara default menjadi "Pending" (Belum Terverifikasi).
+
+--------------------------------------------------------------------------------
+TAHAP 4: TRANSAKSI SELEKSI ADMINISTRASI (VERIFIKASI BERKAS)
+--------------------------------------------------------------------------------
+1. Panitia menyeleksi berkas fisik pendaftar secara offline.
+2. Pada Form Seleksi Administrasi, petugas mencari nama peserta, lalu mengupdate:
+   - Status Berkas: Pilih "Lengkap" atau "Tidak Lengkap".
+   - Keterangan: Catatan tambahan terkait berkas.
+3. Efek Status Kelulusan Administrasi:
+   - Jika berkas diset "Lengkap", status seleksi peserta di database otomatis 
+     berubah menjadi "Lolos Administrasi".
+   - Jika berkas diset "Tidak Lengkap", status seleksi peserta di database 
+     berubah menjadi "Tidak Lolos Administrasi".
+
+--------------------------------------------------------------------------------
+TAHAP 5: TRANSAKSI PENILAIAN UJIAN
+--------------------------------------------------------------------------------
+1. Hanya peserta yang berstatus "Lolos Administrasi" yang namanya akan muncul 
+   dan bisa diinput nilainya pada Form Penilaian.
+2. Petugas memasukkan dua komponen nilai hasil ujian peserta:
+   - Nilai Ujian Tertulis (Skala 0 - 100)
+   - Nilai Ujian Wawancara (Skala 0 - 100)
+3. Kalkulasi Nilai Akhir Otomatis:
+   - Saat tombol simpan diklik, sistem secara otomatis menghitung Nilai Akhir
+     menggunakan rumus: Nilai Akhir = (Nilai Tertulis + Nilai Wawancara) / 2.
+   - Nilai Akhir ini disimpan ke database sebagai acuan perankingan kelulusan.
+
+--------------------------------------------------------------------------------
+TAHAP 6: PENENTUAN KELULUSAN & EKSPOR LAPORAN
+--------------------------------------------------------------------------------
+1. Petugas membuka menu Laporan.
+2. Petugas menginputkan jumlah "Kuota Penerimaan" (jumlah peserta yang dicari).
+3. Klik tombol "Cari", sistem akan melakukan query perankingan otomatis:
+   - Menyeleksi semua peserta yang sudah dinilai.
+   - Mengurutkan (sorting) peserta berdasarkan Nilai Akhir tertinggi (ranking).
+   - Peserta pada posisi ranking teratas sejumlah Kuota yang dimasukkan otomatis 
+     dinyatakan "Lolos Seleksi Akhir".
+   - Peserta di luar batas kuota dinyatakan "Tidak Lolos".
+4. Ekspor Cetak:
+   - Petugas mengeklik tombol "Cetak Laporan".
+   - Sistem mengekspor tabel kelulusan resmi tersebut ke berkas eksternal 
+     berformat teks (.txt) agar siap dicetak fisik sebagai dokumen pengumuman.
+================================================================================

@@ -1,0 +1,69 @@
+================================================================================
+REKOMENDASI FITUR BARU UNTUK LAPORAN PROYEK AKHIR PKKP
+================================================================================
+
+Berdasarkan analisis Laporan Proyek Akhir PBO PKKP Anda, berikut adalah poin-poin fitur baru yang HARUS Anda tambahkan ke dalam naskah laporan (Bab III pada bagian implementasi, dan Bab IV pada bagian saran pengembangan). 
+
+Poin-poin di bawah ini dibagi menjadi dua kategori:
+1. Fitur Baru yang SUDAH SUKSES KITA IMPLEMENTASIKAN di aplikasi (Wajib dimasukkan ke Bab III & Laporan).
+2. Fitur Baru Usulan Masa Depan (Untuk ditambahkan ke Bab IV Saran Pengembangan).
+
+--------------------------------------------------------------------------------
+KATEGORI 1: FITUR BARU YANG SUDAH BERHASIL DIIMPLEMENTASIKAN
+(Masukkan ini ke Bab III: Deskripsi Modul / Pembahasan Jalannya Aplikasi)
+--------------------------------------------------------------------------------
+
+1. Moderenisasi UI/UX Dashboard & Navigasi Aktif (School UI Style)
+   - Deskripsi: Aplikasi menggunakan panel navigasi sidebar yang melayang dengan highlight aktif (tombol menu menyala biru jika diklik), top bar berisi penanda halaman aktif (Breadcrumbs) secara dinamis, serta profil petugas aktif lengkap dengan avatar lingkaran inisial dinamis.
+   * Dampak Laporan: Memenuhi aspek estetika antarmuka aplikasi modern standar industri, menggantikan tampilan Java Swing jadul bawaan.
+
+2. Halaman Login Premium Frameless (KeepToo Style)
+   - Deskripsi: Halaman login diubah menjadi frameless/undecorated split-screen. Bagian kiri memuat welcome screen interaktif dengan grafis sirkuit vektor dinamis, dan bagian kanan memuat form sign-in minimalis ber-garis bawah (matte border) dilengkapi tombol rounded merah coral.
+   - Fitur Baru Eye Password Toggle: Tombol mata vektor interaktif di ujung kanan kolom sandi yang digambar dengan Graphics2D untuk menyembunyikan/menampilkan kata sandi demi keamanan input.
+
+3. Validasi Validitas Input Data Master Peserta
+   - Deskripsi: Pembatasan input nomor telepon (hanya digit angka, panjang 10-13 digit) dan NIK (wajib tepat 16 digit angka). Kolom input ID disembunyikan otomatis karena di-generasi otomatis oleh database, menghilangkan celah NullPointerException.
+
+4. Checklist Administrasi Berkas Otomatis
+   - Deskripsi: Pada modul seleksi berkas, ditambahkan checkbox kelengkapan berkas (KTP, Ijazah, CV, SKCK, NPWP). Status kelayakan berkas ("Lengkap" / "Tidak Lengkap") otomatis terisi tanpa input manual berdasarkan checklist seluruh dokumen tersebut.
+
+5. Panduan Pemilihan Peserta Dinamis (UX Progresif)
+   - Deskripsi: Pada modul Seleksi Administrasi dan Penilaian Ujian, formulir input dinonaktifkan dan disembunyikan secara default, digantikan dengan kotak teks petunjuk interaktif di sisi kiri. Formulir input keputusan baru akan meluncur muncul setelah pengguna mengklik baris peserta di tabel kanan. Hal ini menghilangkan kebingungan pengguna (user confusion) terkait kolom kosong yang tidak bisa diedit.
+
+6. Grafik Sebaran Pendaftar Interaktif di Dashboard
+   - Deskripsi: Menambahkan modul grafik batang kustom (CustomBarChart) yang membaca database untuk menampilkan secara real-time sebaran pendaftar PKKP berdasarkan Kabupaten/Kota asal.
+
+7. Ekspor Laporan Multi-Format Bawaan Microsoft Office
+   - Deskripsi: Ekspor laporan kini memiliki 4 filter jenis file yang sangat rapi:
+     - Microsoft Word (*.doc): Menggunakan tabel HTML lanskap otomatis (A4 Landscape) sehingga tabel lebar tidak terpotong saat dibuka di Word.
+     - Microsoft Excel (*.xls): Menggunakan tabel HTML-XML terstruktur lengkap dengan tag <colgroup> (lebar kolom otomatis) dan properti "mso-number-format" agar NIK/No HP tidak berubah menjadi angka ilmiah (e.g. 3.37E+15).
+     - CSV Excel (*.csv): Pemisah titik koma (;) terstandarisasi regional Indonesia dengan inisiasi "sep=;".
+     - Halaman Web (*.html): Untuk dibuka instan di browser.
+
+8. Backup & Restore Database Melayang (Floating View)
+   - Deskripsi: Modul backup database SQL terintegrasi yang dipanggil sebagai dialog popup melayang di tengah layar (MDI Floating Pane) sehingga tidak meregang lebar secara janggal.
+
+9. Penguraian Otomatis Tanggal Lahir & Jenis Kelamin dari NIK KTP
+   - Deskripsi: Aplikasi secara otomatis membaca digit ke-7 hingga 12 pada 16 digit NIK KTP untuk mengurai Tanggal Lahir (DD-MM-YYYY) dan otomatis mendeteksi Jenis Kelamin peserta berdasarkan offset kode standar KTP Indonesia.
+   * Dampak Laporan: Mempercepat entri data dan mengurangi kesalahan ketik (human error) karena petugas tidak perlu memilih jenis kelamin atau tanggal lahir secara manual.
+
+--------------------------------------------------------------------------------
+KATEGORI 2: FITUR USULAN MASA DEPAN 
+(Masukkan ini ke Bab IV: Sub-bab 4.2 Saran Pengembangan)
+--------------------------------------------------------------------------------
+
+1. Keamanan Enkripsi Sandi (Password Hashing)
+   - Konsep: Menyimpan kata sandi pengguna (users) dalam bentuk hash aman menggunakan algoritma SHA-256 atau BCrypt (menggantikan penyimpanan teks mentah/plain text di database saat ini).
+
+2. Sistem Unggah Berkas PDF (Physical File Upload)
+   - Konsep: Mengintegrasikan tombol upload file PDF di menu Peserta, sehingga berkas asli (KTP, Ijazah, CV) peserta dapat diunggah dan disimpan secara digital langsung ke dalam folder server penyimpanan lokal.
+
+3. Pengiriman Notifikasi Kelulusan Otomatis (Email/WA API)
+   - Konsep: Mengintegrasikan JavaMail API atau WhatsApp Gateway API pada saat proses ranking kuota di LaporanView dijalankan, sehingga peserta yang dinyatakan "Lolos Seleksi Akhir" akan otomatis menerima pemberitahuan kelulusan secara real-time ke email/nomor WA masing-masing.
+
+4. Filter Berdasarkan Jenjang Pendidikan Terakhir
+   - Konsep: Menambahkan filter dropdown kategori pendidikan pada penentuan kelulusan akhir, sehingga perankingan kuota dapat dispesifikasikan (misalnya kuota khusus lulusan S1 sejumlah X orang, dan kuota khusus D3 sejumlah Y orang).
+
+================================================================================
+Dibuat untuk UAS Pemrograman Berorientasi Objek - Universitas Dian Nuswantoro
+================================================================================

@@ -1,0 +1,18 @@
+# Ignore compiled build directory
+/build/
+/dist/
+
+# Ignore NetBeans private configurations
+nbproject/private/
+
+# Ignore all JAR files by default
+*.jar
+
+# Keep dependency JARs in the lib folder
+!/lib/*.jar
+
+# Log and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
