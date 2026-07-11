@@ -16,3 +16,11 @@ nbproject/private/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Exclude documentation, assignments description, and scratch files from Git tracking
+*.txt
+*.pdf
+*.docx
+*.doc
+*.html
+
